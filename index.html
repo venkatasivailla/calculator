@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Calculator</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #444;
+    font-family: Arial, sans-serif;
+  }
+
+  .calculator {
+    width: 260px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #d9d9d9;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  .display {
+    width: 95%;
+    height: 50px;
+    margin-bottom: 15px;
+    padding: 8px 10px;
+    font-size: 24px;
+    text-align: right;
+    border: none;
+    border-radius: 4px;
+    background: #f6f6f6;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+
+  }
+  button {
+    height: 45px;
+    border-radius: 4px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.4);
+  }
+
+  .btn-num {
+    background: #f0f0f0;
+  }
+
+  .btn-op {
+    background: #333;
+    color: #fff;
+  }
+
+  .btn-clear {
+    background: #d40000;
+    color: #fff;
+  }
+
+  .btn-eq {
+    background: #222;
+    color: #fff;
+  }
+
+  .btn-del{
+    background:orange;
+    color: #fff;
+  }
+
+  button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+<div class="calculator">
+  <input type="text" class="display" id="display" disabled />
+
+  <div class="keys">
+    <button class="btn-num" onclick="appendValue('7')">7</button>
+    <button class="btn-num" onclick="appendValue('8')">8</button>
+    <button class="btn-num" onclick="appendValue('9')">9</button>
+    <button class="btn-op"  onclick="appendValue('+')">+</button>
+
+    <button class="btn-num" onclick="appendValue('4')">4</button>
+    <button class="btn-num" onclick="appendValue('5')">5</button>
+    <button class="btn-num" onclick="appendValue('6')">6</button>
+    <button class="btn-op"  onclick="appendValue('-')">-</button>
+
+    <button class="btn-num" onclick="appendValue('1')">1</button>
+    <button class="btn-num" onclick="appendValue('2')">2</button>
+    <button class="btn-num" onclick="appendValue('3')">3</button>
+    <button class="btn-op"  onclick="appendValue('*')">x</button>
+
+    <button class="btn-clear" onclick="clearDisplay()">C</button>
+    <button class="btn-num" onclick="appendValue('0')">0</button>
+    <button class="btn-eq"  onclick="calculate()">=</button>
+    <button class="btn-op"  onclick="appendValue('/')">/</button>
+
+    <button class="btn-del" onclick="deleteLastvalue()">del</button>
+  </div>
+</div>
+</body>
+<script>
+  function appendValue(val) {
+    const display = document.getElementById('display');
+    display.value += val;
+  }
+
+  function clearDisplay() {
+    document.getElementById('display').value = '';
+  }
+
+  function calculate() {
+    const display = document.getElementById('display');
+    try {
+      display.value = eval(display.value || '0');
+    } catch (e) {
+      display.value = 'Error';
+      setTimeout(() => display.value = '', 800);
+    }
+  }
+
+  function deleteLastvalue(){
+  display.value = display.value.slice(0,-1);
+}
+</script>
+</html>
